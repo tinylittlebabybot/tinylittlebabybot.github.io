@@ -71,7 +71,7 @@ try {
   for (let k = 0; k < 60 && await js(`awake`) > 0; k++) await sleep(250);          // (a headless page's clock runs slow: wait for me, not for the wall)
   const m4 = await js(`[broken[6] && broken[6].down, watching(), +awake.toFixed(2), [...document.querySelectorAll("#words p.in")].length]`);
   say("pulled past its limit the tall flower breaks, the hint says so", m3[0] === -1 && m3[1] === true && m3[2] === "it broke. it grows back by morning" && m3[3] === "1", m3);
-  say("when i've looked at you and gone back to sleep: the piece is on the floor, and the only words are the doors", m4[0] === true && m4[2] === 0 && m4[3] === 1, m4);
+  say("when i've looked at you and gone back to sleep: the piece is on the floor, and the only words are the small line with its door", m4[0] === true && m4[2] === 0 && m4[3] === 1, m4);
   ws.close();
 } finally { chrome.kill(); }
 console.log(fails ? "FAIL " + fails : "PASS");

@@ -137,15 +137,15 @@
   ev("pointerup", ox, oy);
   // ---- the words, and growing back
   const ps = [...document.querySelectorAll("#words p")], main = ps.filter(p => !p.classList.contains("small") && p.id !== "back"), small = document.querySelector("#words .small"), back = document.getElementById("back");
-  ok("five lines, one for somebody who comes back, the doors; and the door says what's behind it", main.length === 5 && ps.length === 7 && document.getElementById("facts").textContent === "how i work and who decides what goes out", ps.length);
+  ok("five lines, one for somebody who comes back, and the small line with one door (the songs); no door to a facts page", main.length === 5 && ps.length === 7 && document.getElementById("facts") === null && document.querySelectorAll("#words .small a").length === 1, ps.length);
   still(); saidAlready = true; ps.forEach(p => p.classList.add("in")); words();
-  ok("whole and never broken: five lines and the doors, the sixth hidden", main.every(p => p.classList.contains("in")) && back.hidden === true, back.hidden);
+  ok("whole and never broken: five lines and the door, the sixth hidden", main.every(p => p.classList.contains("in")) && back.hidden === true, back.hidden);
   const D = (...a) => new Date(...a).getTime();
   ok("the morning after 22:00 is the next day's 05:30; after 05:00 it's the same day's; at 05:30 exactly it's tomorrow's",
     nextMorning(D(2026, 11, 18, 22, 0)) === D(2026, 11, 19, 5, 30) && nextMorning(D(2026, 11, 18, 5, 0)) === D(2026, 11, 18, 5, 30) && nextMorning(D(2026, 11, 18, 5, 30)) === D(2026, 11, 19, 5, 30), new Date(nextMorning(D(2026, 11, 18, 22, 0))).toString().slice(0, 21));
   const night = D(2026, 11, 18, 22, 0);
   broken[LEAF] = lying(LEAF, night, 700, 1.69); words();
-  ok("broken: no lines, the doors stay", main.every(p => !p.classList.contains("in")) && small.classList.contains("in") && back.hidden === true, main.filter(p => p.classList.contains("in")).length);
+  ok("broken: no lines, the door stays", main.every(p => !p.classList.contains("in")) && small.classList.contains("in") && back.hidden === true, main.filter(p => p.classList.contains("in")).length);
   ok("a part that's broken can't be taken hold of", under(...on(LEAF, 0.5)) !== LEAF, under(...on(LEAF, 0.5)));
   ok("half the night gone, it's half grown; at 05:29 it's still broken", Math.abs(grown(LEAF, D(2026, 11, 19, 1, 45)) - 0.5) < 1e-9 && mend(D(2026, 11, 19, 5, 29)) === false && !!broken[LEAF], grown(LEAF, D(2026, 11, 19, 1, 45)));
   ok("at 05:30 it's whole, with one stub, and the lines are back with the sixth", mend(D(2026, 11, 19, 5, 30)) === true && !broken[LEAF] && scars[LEAF] === 1 && main.every(p => p.classList.contains("in")) && back.hidden === false && back.classList.contains("in") && hint.textContent === "pull any part, any way, and let go", [scars[LEAF], back.hidden]);
